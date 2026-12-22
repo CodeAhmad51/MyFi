@@ -7,7 +7,6 @@ import java.io.InputStream;
 public class ProgressInputStream extends FilterInputStream {
     private long totalBytesRead = 0;
     private final long totalSize;
-    private int lastNotifiedPercent = -1;
     private final ProgressListener listener;
 
     private long startTime = -1;
@@ -56,7 +55,6 @@ public class ProgressInputStream extends FilterInputStream {
         if (timeDiff >= 750) {
             double speed = (totalBytesRead - lastBytes) / (timeDiff / 1000.0);
 
-            lastNotifiedPercent = currentPercent;
             lastTime = currentTime;
             lastBytes = totalBytesRead;
 
