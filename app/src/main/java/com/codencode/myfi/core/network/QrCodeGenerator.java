@@ -2,12 +2,14 @@ package com.codencode.myfi.core.network;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.util.Log;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.common.BitMatrix;
 
 public final class QrCodeGenerator {
+    private static final String TAG = "QrCodeGenerator";
     private static final int QR_CODE_SIZE_PX = 500;
 
     private QrCodeGenerator() {
@@ -34,7 +36,7 @@ public final class QrCodeGenerator {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Failed to generate QR code", e);
         }
 
         return bitmap;
