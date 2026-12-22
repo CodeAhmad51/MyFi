@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import com.codencode.myfi.feature.send.domain.ShareSession;
 import com.codencode.myfi.feature.send.domain.TransferProgress;
 
+import org.junit.Assert;
 import org.junit.Test;
 
 public class SendUiStateTest {
@@ -22,6 +23,7 @@ public class SendUiStateTest {
         assertEquals(3, state.getShareSession().getSharedFileCount());
         assertEquals("Online (Transfer in Progress)", state.getStatusMessage());
         assertNull(state.getQrCode());
+        Assert.assertNotNull(state.getTransferProgress());
         assertEquals(50, state.getTransferProgress().getPercentage());
         assertEquals("1.00 MB/s", state.getTransferProgress().getSpeed());
     }
