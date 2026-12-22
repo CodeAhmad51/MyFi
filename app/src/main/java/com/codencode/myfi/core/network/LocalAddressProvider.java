@@ -1,5 +1,7 @@
 package com.codencode.myfi.core.network;
 
+import android.util.Log;
+
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
@@ -8,6 +10,7 @@ import java.util.Enumeration;
 import java.util.Objects;
 
 public final class LocalAddressProvider {
+    private static final String TAG = "LocalAddressProvider";
     private static final String IP_NOT_FOUND = "IP Not Found";
 
     private LocalAddressProvider() {
@@ -35,7 +38,7 @@ public final class LocalAddressProvider {
                 }
             }
         } catch (SocketException e) {
-            e.printStackTrace();
+            Log.e(TAG, "Failed to get local IPv4 address", e);
         }
 
         return IP_NOT_FOUND;
